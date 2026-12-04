@@ -109,7 +109,13 @@ const PlyrComponent: React.ForwardRefExoticComponent<
     source,
     options,
   }) as MutableRefObject<HTMLVideoElement>;
-  return <video ref={raptorRef} className="plyr-react plyr" {...rest} />;
+  // Plyr moves the <video> into its own container, so React must not remove
+  // the <video> itself on unmount. It removes this wrapper instead (#562).
+  return (
+    <div>
+      <video ref={raptorRef} className="plyr-react plyr" {...rest} />
+    </div>
+  );
 });
 
 PlyrComponent.displayName = "Plyr";
