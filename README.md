@@ -159,9 +159,17 @@ const CustomPlyr = React.forwardRef((props, ref) => {
     options,
   })
 
-  return <video ref={raptorRef} className="plyr-react plyr" {...rest} />
+  return (
+    <div>
+      <video ref={raptorRef} className="plyr-react plyr" {...rest} />
+    </div>
+  )
 })
 ```
+
+> Keep an element of your own around the `<video>`, as above. Plyr moves the
+> `<video>` into its own container, so React cannot remove the `<video>` itself
+> when your component unmounts.
 
 #### 3. Accessing the Player API via Refs
 
